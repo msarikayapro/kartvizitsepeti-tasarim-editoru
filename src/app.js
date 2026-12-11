@@ -1,4 +1,4 @@
-/*! Kartvizit Sepeti Kartvizit Tasarım Editörü v0.1.0 · MIT Lisansı · kartvizitsepeti.com.tr */
+/*! Kartvizit Sepeti Kartvizit Tasarım Editörü v0.1.1 · MIT Lisansı · kartvizitsepeti.com.tr */
 (function(){
 var A=window.KTE_AYAR||{},F=window.fabric,QR=window.KTE_QR;
 var yer=document.querySelector(A.secici||'.stil-ks-editor-yer,[data-kartvizit-editoru]');
@@ -196,7 +196,7 @@ function kapat(){$('.kte-modal').hidden=true;$('.kte-modal').innerHTML=''}
 
 /* ---------- dışa aktarma ---------- */
 function yuzCiz(json){var el=document.createElement('canvas'),sc=new F.StaticCanvas(el,{width:W,height:H});return fontlariYukle(json).then(function(){return sc.loadFromJSON(json||{objects:[],background:'#ffffff'})}).then(function(){sc.renderAll();
- var png=sc.toDataURL({format:'png',multiplier:2}),onizle=sc.toDataURL({format:'jpeg',quality:.7,multiplier:.45});var svg=sc.toSVG().replace(/<svg([^>]*?)width="[^"]*"([^>]*?)height="[^"]*"/,'<svg$1width="86.75mm"$2height="54mm"');var bos=!sc.getObjects().length;sc.dispose();return{png:png,onizle:onizle,svg:svg,bos:bos}})}
+ var png=sc.toDataURL({format:'png',multiplier:2}),onizle=sc.toDataURL({format:'jpeg',quality:.7,multiplier:.45});var svg=sc.toSVG().replace(/<\?xml[^>]*\?>\s*/,'').replace(/<!DOCTYPE[^>]*>\s*/i,'').replace(/<svg([^>]*?)width="[^"]*"([^>]*?)height="[^"]*"/,'<svg$1width="86.75mm"$2height="54mm"');var bos=!sc.getObjects().length;sc.dispose();return{png:png,onizle:onizle,svg:svg,bos:bos}})}
 function blob(dataUrl){var p=dataUrl.split(','),b=atob(p[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:p[0].split(':')[1].split(';')[0]})}
 function telNorm(x){var d=(x||'').replace(/[^\d]/g,'');if(d.slice(0,2)=='90')return d;if(d[0]=='0')return'9'+d;if(d.length==10)return'90'+d;return d}
 
